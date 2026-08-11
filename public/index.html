@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PM Anchieta • CHOQUE | Processo Seletivo</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg"></div>
+<main class="shell">
+  <header class="brand">
+    <div class="logo-wrap"><img src="/logo.svg" alt="Logo Anchieta" onerror="this.style.display='none';document.querySelector('.logo-fallback').style.display='grid'"><div class="logo-fallback">PM<br><span>ANCHIETA</span></div></div>
+    <div><div class="eyebrow">POLÍCIA MILITAR • GTA RP</div><h1>CHOQUE</h1><p>Processo seletivo</p></div>
+  </header>
+
+  <section id="start" class="card">
+    <div class="tag">EDITAL PM CHOQUE</div>
+    <h2>Questionário de seleção</h2>
+    <p class="muted">Leia cada questão com atenção. São 10 perguntas e, após confirmar uma resposta, não será possível retornar à questão anterior.</p>
+    <div class="notice"><strong>Importante:</strong> o resultado não será exibido ao candidato. Após o envio da última resposta, a participação será registrada para avaliação da comissão.</div>
+    <label>Nome do candidato<input id="name" maxlength="80" placeholder="Digite seu nome"></label>
+    <label>ID do candidato<input id="cid" maxlength="30" placeholder="Digite seu ID"></label>
+    <button id="startBtn" class="primary">INICIAR QUESTIONÁRIO</button>
+    <div id="startError" class="error"></div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="quiz-top"><span id="counter">Pergunta 1 de 10</span><span id="candidate"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <h2 id="qtext"></h2>
+    <div id="options" class="options"></div>
+    <div id="answerError" class="error"></div>
+    <button id="confirmBtn" class="primary" disabled>CONFIRMAR RESPOSTA</button>
+  </section>
+
+  <section id="done" class="card hidden center">
+    <div class="success-icon">✓</div>
+    <h2>Questionário enviado</h2>
+    <p class="muted">Sua participação foi registrada com sucesso.</p>
+    <p class="small">A avaliação será realizada pela comissão responsável pelo processo seletivo.</p>
+  </section>
+</main>
+<footer>PM ANCHIETA • CHOQUE — Sistema de avaliação</footer>
+<script src="/app.js"></script>
+</body>
+</html>

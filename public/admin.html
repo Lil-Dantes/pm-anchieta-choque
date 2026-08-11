@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin • PM Anchieta CHOQUE</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="shell">
+<header class="brand"><div class="logo-wrap"><img src="/logo.svg" alt="Logo Anchieta" onerror="this.style.display='none';document.querySelector('.logo-fallback').style.display='grid'"><div class="logo-fallback">PM<br><span>ANCHIETA</span></div></div><div><div class="eyebrow">ÁREA RESTRITA</div><h1>COMISSÃO</h1><p>Resultados do processo seletivo</p></div></header>
+<section id="login" class="card"><div class="tag">ACESSO ADMINISTRATIVO</div><h2>Resultados</h2><p class="muted">Somente a comissão deve acessar esta área.</p><label>Senha administrativa<input id="pw" type="password" placeholder="Senha"></label><button id="loginBtn" class="primary">ENTRAR</button><div id="err" class="error"></div></section>
+<section id="panel" class="card hidden"><div class="admin-head"><div><div class="tag">RESULTADOS</div><h2>Candidatos</h2></div><button id="clearBtn" class="danger">LIMPAR RESULTADOS</button></div><div class="table-wrap"><table><thead><tr><th>Candidato</th><th>ID</th><th>Acertos</th><th>%</th><th>Status</th><th>Início</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main><footer>Área administrativa • PM ANCHIETA CHOQUE</footer>
+<script>
+let pw="";
+const $=x=>document.getElementById(x);
+$("loginBtn").onclick=async()=>{pw=$("pw").value;if(!pw){$("err").textContent="Informe a senha.";return}await load()};
+async function load(){const r=await fetch("/api/admin/results",{headers:{"x-admin-password":pw}});const d=await r.json();if(!r.ok){$("err").textContent=d.error;return}$("login").classList.add("hidden");$("panel").classList.remove("hidden");$("rows").innerHTML=d.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.id)}</td><td><strong>${x.score}/${x.total}</strong></td><td>${x.percentage}%</td><td>${x.status}</td><td>${new Date(x.startedAt).toLocaleString("pt-BR")}</td></tr>`).join("")||'<tr><td colspan="6">Nenhum candidato registrado.</td></tr>'}
+$("clearBtn").onclick=async()=>{if(confirm("Apagar TODOS os resultados?")){await fetch("/api/admin/clear",{method:"POST",headers:{"x-admin-password":pw}});load()}};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+</script></body></html>
